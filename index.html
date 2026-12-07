@@ -141,64 +141,66 @@
       </button>
     </section>
 
-    <!-- =========================================
-         06. DETALLES DE LA REUNIÓN
-         ========================================= -->
-    <section class="meeting-details">
-      <span class="eyebrow">JUNTOS ESTA NAVIDAD</span>
+  
+<!-- =========================================
+     06. DETALLES DE LA REUNIÓN
+     ========================================= -->
+<section class="meeting-details">
+  <span class="eyebrow">JUNTOS ESTA NAVIDAD</span>
 
-      <h2 class="meeting-title">Detalles de la reunión</h2>
+  <h2 class="meeting-title">Detalles de la reunión</h2>
 
-      <div class="reveal-grid">
+  <div class="reveal-grid">
 
-        <!-- FECHA Y HORA -->
-        <article>
-          <span class="eyebrow">FECHA Y HORA</span>
+    <!-- FECHA Y HORA -->
+    <article>
+      <span class="eyebrow">FECHA Y HORA</span>
 
-          <h3>24 y 25 de diciembre</h3>
-          <p>Dos días para compartir</p>
+      <h3>24 y 25 de diciembre</h3>
+      <p>Dos días para compartir</p>
 
-          <!-- HORA CONFIGURADA EN inicio.js -->
-          <p id="time">A partir de las 3:00 p. m.</p>
-        </article>
+      <!-- HORA CONFIGURADA EN inicio.js -->
+      <p id="time">A partir de las 3:00 p. m.</p>
+    </article>
 
-        <!-- UBICACIÓN: ABRE LA BROMA DEL RENO -->
-        <article>
-          <span class="eyebrow">UBICACIÓN</span>
+    <!-- UBICACIÓN: ABRE EL PANEL CON EL VIDEO Y WAZE -->
+    <article>
+      <span class="eyebrow">UBICACIÓN</span>
 
-          <h3>El lugar nos espera</h3>
-          <p>Consulta los detalles de nuestro encuentro.</p>
+      <h3>El lugar nos espera</h3>
+      <p>Consulta los detalles de nuestro encuentro.</p>
 
-          <button
-            class="btn"
-            type="button"
-            data-prank="lugar"
-            aria-haspopup="dialog"
-            aria-controls="prank-dialog"
-          >
-            Ver ubicación ↗
-          </button>
-        </article>
-      </div>
+      <button
+        class="btn"
+        type="button"
+        data-prank="lugar"
+        aria-haspopup="dialog"
+        aria-controls="prank-dialog"
+      >
+        Ver ubicación ↗
+      </button>
+    </article>
+  </div>
 
-      <!-- ITINERARIO: ABRE LA BROMA DEL MUÑECO -->
-      <section class="program-section">
-        <span class="eyebrow">CADA MOMENTO CUENTA</span>
+  <!-- ITINERARIO: ABRE LA BROMA DEL MUÑECO -->
+  <section class="program-section">
+    <span class="eyebrow">CADA MOMENTO CUENTA</span>
 
-        <h3>Nuestro itinerario</h3>
-        <p>Descubre lo que nos espera esta Navidad.</p>
+    <h3>Nuestro itinerario</h3>
+    <p>Descubre lo que nos espera esta Navidad.</p>
 
-        <button
-          class="btn"
-          type="button"
-          data-prank="itinerario"
-          aria-haspopup="dialog"
-          aria-controls="prank-dialog"
-        >
-          Consultar programa ↗
-        </button>
-      </section>
-    </section>
+    <button
+      class="btn"
+      type="button"
+      data-prank="itinerario"
+      aria-haspopup="dialog"
+      aria-controls="prank-dialog"
+    >
+      Consultar programa ↗
+    </button>
+  </section>
+</section>
+
 
     <!-- =========================================
          07. DESPEDIDA
@@ -509,55 +511,83 @@
   </dialog>
   <!-- FIN DEL PANEL DE VESTIMENTA -->
 
-  <!-- =========================================
-       14. PANEL INDEPENDIENTE DE LAS BROMAS
-       Debe estar FUERA del panel de vestimenta
-       ========================================= -->
-  <dialog
-    id="prank-dialog"
-    class="prank-dialog"
-    aria-labelledby="prank-title"
-  >
-    <div class="prank-inner">
 
-      <button class="back" type="button" data-close>
-        ← Volver
-      </button>
+<!-- =========================================
+     14. PANEL DE UBICACIÓN E ITINERARIO
+     ========================================= -->
+<dialog
+  id="prank-dialog"
+  class="prank-dialog"
+  aria-labelledby="prank-title"
+>
+  <div class="prank-inner">
 
-      <!-- ESPERA ANTES DE MOSTRAR LA BROMA -->
-      <div id="prank-loading" role="status">
-        <span class="loading-star" aria-hidden="true">✦</span>
+    <button class="back" type="button" data-close>
+      ← Volver
+    </button>
 
-        <p class="script">Un momento…</p>
-        <p>Estamos preparando los detalles.</p>
-      </div>
-
-      <!-- PERSONAJE Y MENSAJE -->
-      <div id="prank-content" hidden>
-        <span class="eyebrow">
-          UN MENSAJE DE NUESTRO COMITÉ NAVIDEÑO
-        </span>
-
-        <!-- IMAGEN CONFIGURADA EN inicio.js -->
-        <img id="prank-image" alt="">
-
-        <div class="prank-sign">
-          <h2 id="prank-title"></h2>
-          <p id="prank-text"></p>
-
-          <p class="small">
-            Los detalles reales se anunciarán próximamente.
-          </p>
-        </div>
-
-        <button class="btn cream" type="button" data-close>
-          Está bien, esperaré…
-        </button>
-      </div>
-
+    <!-- ESPERA PARA EL ITINERARIO -->
+    <div id="prank-loading" role="status">
+      <span class="loading-star" aria-hidden="true">✦</span>
+      <p class="script">Un momento…</p>
+      <p>Estamos preparando los detalles.</p>
     </div>
-  </dialog>
-  <!-- FIN DEL PANEL DE BROMAS -->
+
+    <div id="prank-content" hidden>
+      <span class="eyebrow">
+        CONVENCIÓN FAMILIAR DELGA 2026
+      </span>
+
+      <!-- SE CONSERVA PARA LA BROMA DEL ITINERARIO -->
+      <img id="prank-image" alt="">
+
+      <div class="prank-sign">
+        <h2 id="prank-title"></h2>
+        <p id="prank-text"></p>
+
+        <p id="prank-small" class="small">
+          Los detalles reales se anunciarán próximamente.
+        </p>
+      </div>
+
+      <!-- VIDEO DE LA UBICACIÓN -->
+      <video
+        id="location-video"
+        controls
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        style="display:none; width:100%; max-width:900px; height:auto; margin:20px auto; border-radius:12px; background:#000;"
+      >
+        <source src="video_lugar_sin_audio.mp4" type="video/mp4">
+        Tu navegador no puede reproducir este video.
+      </video>
+
+      <!-- BOTÓN DE WAZE -->
+      <p
+        id="waze-link-container"
+        style="display:none; text-align:center; margin:20px 0;"
+      >
+        <a
+          class="btn"
+          href="https://www.waze.com/es/live-map/directions/gt/san-marcos/san-pedro-sacatepequez/hotel-y-restaurante-miralvalle?to=place.ChIJc-P5rxqBjoURtwk9RRrwGz8"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Ver ubicación en Waze ↗
+        </a>
+      </p>
+
+      <button class="btn cream" type="button" data-close>
+        Volver a la invitación
+      </button>
+    </div>
+
+  </div>
+</dialog>
+<!-- FIN DEL PANEL -->
+<!-- FIN DEL PANEL DE UBICACIÓN E ITINERARIO -->
 
   <!-- =========================================
        15. MÚSICA AMBIENTAL
