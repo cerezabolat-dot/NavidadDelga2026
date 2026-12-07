@@ -37,7 +37,7 @@ const NAVIDADES = [
       "Estrella de Belén, pesebre y vestimenta antigua.",
     elemento: "La estrella de Belén",
     imagen: "referencia nacimiento de Jesús.png",
-    reservada: false,
+    reservada: true,
     tribu: ""
   },
   {
@@ -49,7 +49,7 @@ const NAVIDADES = [
       "Renos, bosque invernal, tonos café y detalles rojos.",
     elemento: "El bosque de los renos",
     imagen: "referencia renos.png",
-    reservada: false,
+    reservada: true,
     tribu: ""
   },
   {
@@ -61,7 +61,7 @@ const NAVIDADES = [
       "Duendes, regalos, nieve y acentos verdes y rojos.",
     elemento: "El taller del Polo Norte",
     imagen: "Referencia polo norte.png",
-    reservada: false,
+    reservada: true,
     tribu: ""
   },
   {
@@ -73,7 +73,7 @@ const NAVIDADES = [
       "Partituras, campanas, velas y vestuario de coro clásico.",
     elemento: "Melodías de Navidad",
     imagen: "referencia villancicos.png",
-    reservada: false,
+    reservada: true,
     tribu: ""
   },
   {
@@ -97,7 +97,7 @@ const NAVIDADES = [
       "Fotografías familiares, álbumes, cartas y objetos con historia.",
     elemento: "Nuestro álbum familiar",
     imagen: "./imagenes/referencia-delga.jpg",
-    reservada: false,
+    reservada: true,
     tribu: ""
   }
 ];
