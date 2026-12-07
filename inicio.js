@@ -8,12 +8,12 @@ const C = {
   fecha: "2026-12-24T15:00:00-06:00",
 
   // true muestra la hora en los detalles de la reunión.
-  mostrarHora: false,
+  mostrarHora: true,
 
   whatsappElecciones: "50255414482",
 
   mensaje:
-    "31 años de historia, hemos crecido, llorado y reído, pero el lazo de la familia permanece intacto. Que los años pasen y que nunca nos falte el regalo más valioso, tenernos unos a otros."
+    "Como en los viejos tiempos, nos reunimos para celebrar, recordar y compartir. Hay historias que solo tienen sentido cuando estamos juntos. Esta Navidad, volvamos a encontrarnos."
 };
 
 const CONTACTO_ESTUDIO = "50250440667";
@@ -37,7 +37,7 @@ const NAVIDADES = [
       "Estrella de Belén, pesebre y vestimenta antigua.",
     elemento: "La estrella de Belén",
     imagen: "referencia nacimiento de Jesús.png",
-    reservada: true,
+    reservada: false,
     tribu: ""
   },
   {
@@ -49,7 +49,7 @@ const NAVIDADES = [
       "Renos, bosque invernal, tonos café y detalles rojos.",
     elemento: "El bosque de los renos",
     imagen: "referencia renos.png",
-    reservada: true,
+    reservada: false,
     tribu: ""
   },
   {
@@ -61,7 +61,7 @@ const NAVIDADES = [
       "Duendes, regalos, nieve y acentos verdes y rojos.",
     elemento: "El taller del Polo Norte",
     imagen: "Referencia polo norte.png",
-    reservada: true,
+    reservada: false,
     tribu: ""
   },
   {
@@ -73,7 +73,7 @@ const NAVIDADES = [
       "Partituras, campanas, velas y vestuario de coro clásico.",
     elemento: "Melodías de Navidad",
     imagen: "referencia villancicos.png",
-    reservada: true,
+    reservada: false,
     tribu: ""
   },
   {
@@ -96,8 +96,8 @@ const NAVIDADES = [
     referencia:
       "Fotografías familiares, álbumes, cartas y objetos con historia.",
     elemento: "Nuestro álbum familiar",
-    imagen: "referencia delga.png",
-    reservada: true,
+    imagen: "./imagenes/referencia-delga.jpg",
+    reservada: false,
     tribu: ""
   }
 ];
@@ -413,69 +413,46 @@ function iniciarInvitacion() {
      Si ya existe, se conserva.
      ========================================= */
 
+  
+  
+  /* =========================================
+     10. PANEL DE UBICACIÓN E ITINERARIO
+     ========================================= */
+
   let panelBroma = $("prank-dialog");
 
   if (!panelBroma) {
-    panelBroma = document.createElement("dialog");
-    panelBroma.id = "prank-dialog";
-    document.body.appendChild(panelBroma);
+    console.error("No existe #prank-dialog en el HTML.");
+  } else {
+    panelBroma.classList.add("prank-dialog");
+    panelBroma.setAttribute(
+      "aria-labelledby",
+      "prank-title"
+    );
   }
 
-  panelBroma.classList.add("prank-dialog");
-  panelBroma.setAttribute(
-    "aria-labelledby",
-    "prank-title"
-  );
-
-  // Reconstruir solo si faltan sus elementos necesarios.
   const idsBroma = [
     "prank-loading",
     "prank-content",
-    "prank-image",
     "prank-title",
-    "prank-text"
+    "prank-text",
+    "location-video",
+    "waze-link-container"
   ];
 
-  const estructuraCompleta = idsBroma.every((id) => {
-    const elemento = $(id);
-    return elemento && panelBroma.contains(elemento);
-  });
+  const estructuraCompleta =
+    panelBroma &&
+    idsBroma.every((id) => {
+      const elemento = $(id);
+      return elemento && panelBroma.contains(elemento);
+    });
 
   if (!estructuraCompleta) {
-    panelBroma.innerHTML = `
-      <div class="prank-inner">
-        <button class="back" type="button" data-close>
-          ← Volver
-        </button>
-
-        <div id="prank-loading" role="status">
-          <span class="loading-star" aria-hidden="true">✦</span>
-          <p class="script">Un momento…</p>
-          <p>Estamos preparando los detalles.</p>
-        </div>
-
-        <div id="prank-content" hidden>
-          <span class="eyebrow">
-            UN MENSAJE DE NUESTRO COMITÉ NAVIDEÑO
-          </span>
-
-          <img id="prank-image" alt="">
-
-          <div class="prank-sign">
-            <h2 id="prank-title"></h2>
-            <p id="prank-text"></p>
-            <p class="small">
-              Los detalles reales se anunciarán próximamente.
-            </p>
-          </div>
-
-          <button class="btn cream" type="button" data-close>
-            Está bien, esperaré…
-          </button>
-        </div>
-      </div>
-    `;
+    console.error(
+      "El panel de ubicación no contiene todos sus elementos."
+    );
   }
+
 
   /* =========================================
      11. ABRIR Y CERRAR PANELES
@@ -574,8 +551,17 @@ function iniciarInvitacion() {
     });
   }
 
+  
+/* =========================================
+   12. UBICACIÓN E ITINERARIO
+   VIDEO Y ENLACE A WAZE
+   ========================================= */
+
+
   /* =========================================
-     12. UBICACIÓN E ITINERARIO: BROMAS
+     12. UBICACIÓN E ITINERARIO
+     UBICACIÓN: VIDEO Y WAZE
+     ITINERARIO: CONSERVA SU BROMA
      ========================================= */
 
   document.querySelectorAll("[data-prank]").forEach((boton) => {
@@ -583,43 +569,102 @@ function iniciarInvitacion() {
       evento.preventDefault();
 
       const clave = boton.dataset.prank;
-      const broma = BROMAS[clave];
-
-      if (!broma) {
-        console.error("Temática de broma desconocida:", clave);
-        return;
-      }
 
       window.clearTimeout(esperaBroma);
 
-      $("prank-loading").hidden = false;
-      $("prank-content").hidden = true;
-
-      escribir("prank-title", broma.titulo);
-      escribir("prank-text", broma.texto);
-
       const imagen = $("prank-image");
-
-      imagen.hidden = false;
-      imagen.alt = broma.alt;
-
-      // Si falta la foto, el mensaje sigue funcionando.
-      imagen.onerror = () => {
-        imagen.hidden = true;
-      };
-
-      imagen.src = broma.imagen;
+      const video = $("location-video");
+      const waze = $("waze-link-container");
+      const nota = $("prank-small");
 
       if (!abrirPanel(panelBroma, boton)) {
         return;
       }
 
-      esperaBroma = window.setTimeout(() => {
+      // DETENER Y REINICIAR EL VIDEO AL CAMBIAR DE OPCIÓN
+      if (video) {
+        video.pause();
+        video.currentTime = 0;
+        video.style.display = "none";
+      }
+
+      if (waze) {
+        waze.style.display = "none";
+      }
+
+      if (nota) {
+        nota.hidden = false;
+      }
+
+      // =====================================
+      // UBICACIÓN: VIDEO Y BOTÓN DE WAZE
+      // =====================================
+      if (clave === "lugar") {
         $("prank-loading").hidden = true;
         $("prank-content").hidden = false;
-      }, reducido.matches ? 0 : 1100);
+
+        escribir("prank-title", "Nuestra ubicación");
+        escribir(
+          "prank-text",
+          "Aquí nos espera el lugar para compartir nuestra Navidad."
+        );
+
+        if (imagen) {
+          imagen.hidden = true;
+        }
+
+        if (nota) {
+          nota.hidden = true;
+        }
+
+        if (video) {
+          video.style.display = "block";
+        }
+
+        if (waze) {
+          waze.style.display = "block";
+        }
+
+        // El video queda pausado hasta que la persona
+        // presione el botón de reproducción.
+        return;
+      }
+
+      // =====================================
+      // ITINERARIO: CONSERVAR LA BROMA ORIGINAL
+      // =====================================
+      if (clave === "itinerario") {
+        const broma = BROMAS.itinerario;
+
+        $("prank-loading").hidden = false;
+        $("prank-content").hidden = true;
+
+        escribir("prank-title", broma.titulo);
+        escribir("prank-text", broma.texto);
+
+        if (imagen) {
+          imagen.hidden = false;
+          imagen.alt = broma.alt;
+
+          imagen.onerror = () => {
+            imagen.hidden = true;
+          };
+
+          imagen.src = broma.imagen;
+        }
+
+        esperaBroma = window.setTimeout(() => {
+          $("prank-loading").hidden = true;
+          $("prank-content").hidden = false;
+        }, reducido.matches ? 0 : 1100);
+
+        return;
+      }
+
+      console.error("Opción desconocida:", clave);
     });
   });
+
 
   /* =========================================
      13. TARJETAS Y FORMULARIOS INDIVIDUALES
@@ -843,11 +888,6 @@ function iniciarInvitacion() {
           // Después de confirmar, cambia reservada a true.
         });
       }
-       /* Nacimiento de Jesús: bloquear sin tachar el título */
-if (navidad.id === "nacimiento") {
-  const titulo = contenido.querySelector(".christmas-title");
-  titulo.style.textDecoration = "none";
-}
 
       tarjeta.append(arte, contenido);
       fragmento.appendChild(tarjeta);
