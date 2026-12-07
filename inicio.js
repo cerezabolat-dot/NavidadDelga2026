@@ -30,7 +30,7 @@ const CONTACTO_ESTUDIO = "50250440667";
 const NAVIDADES = [
   {
     id: "nacimiento",
-    titulo: "El nacimiento de Jesús",
+    titulo: "El nacimiento ",
     descripcion:
       "La razón de la celebración. Una historia de fe, amor y esperanza que nos recuerda dónde comenzó todo.",
     referencia:
