@@ -639,7 +639,7 @@ function iniciarInvitacion() {
           const detalle = crearElemento(
             "p",
             "caravan-description",
-            "Hora de reunión para iniciar nuestra caravana."
+            "Hora de reunión para iniciar nuestra CARAVANA."
           );
           // Imagen del punto de reunión
 const imagenPunto = document.createElement("img");
