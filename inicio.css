@@ -1536,3 +1536,13 @@ footer span {
     transition: none;
   }
 }
+.caravan-location-image {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin: 18px auto;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1px solid rgba(217, 185, 120, 0.4);
+}
