@@ -1,3 +1,4 @@
+
 "use strict";
 
 /* =========================================
@@ -20,17 +21,12 @@ const CONTACTO_ESTUDIO = "50250440667";
 
 /* =========================================
    02. TEMÁTICAS Y RESERVAS MANUALES
-
-   reservada: false → disponible
-   reservada: true  → bloqueada
-
-   tribu: "Nombre" → quién la reservó.
    ========================================= */
 
 const NAVIDADES = [
   {
     id: "nacimiento",
-    titulo: "El nacimiento ",
+    titulo: "El nacimiento de Jesús",
     descripcion:
       "La razón de la celebración. Una historia de fe, amor y esperanza que nos recuerda dónde comenzó todo.",
     referencia:
@@ -96,14 +92,14 @@ const NAVIDADES = [
     referencia:
       "Fotografías familiares, álbumes, cartas y objetos con historia.",
     elemento: "Nuestro álbum familiar",
-    imagen: "referencia delga.png",
+    imagen: "./imagenes/referencia-delga.jpg",
     reservada: true,
     tribu: ""
   }
 ];
 
 /* =========================================
-   03. IMÁGENES Y MENSAJES DE LAS BROMAS
+   03. MENSAJE DE BROMA PARA UBICACIÓN
    ========================================= */
 
 const BROMAS = {
@@ -113,13 +109,6 @@ const BROMAS = {
     titulo: "¿Ya querías poner el GPS?",
     texto:
       "Tranquilo, Rodolfo todavía está buscando el lugar. La paciencia es una virtud… y esta familia la va a practicar."
-  },
-  itinerario: {
-    imagen: "Snowman.png",
-    alt: "Muñeco de nieve riéndose",
-    titulo: "Mucho clic y poca paciencia.",
-    texto:
-      "El itinerario sigue bajo llave. Por ahora, tu primera actividad es aprender a esperar."
   }
 };
 
@@ -170,12 +159,10 @@ function iniciarInvitacion() {
   }
 
   if (botonMusica) {
-    // Fuera de contenedores ocultos o animados.
     document.body.appendChild(botonMusica);
 
     botonMusica.hidden = !invitacionAbierta;
 
-    // Mantener el control fijo y pulsable.
     Object.assign(botonMusica.style, {
       position: "fixed",
       right: "24px",
@@ -352,9 +339,6 @@ function iniciarInvitacion() {
 
   /* =========================================
      09. ABRIR INVITACIÓN
-
-     Música: inicia al tocar el sobre.
-     Botón: aparece cuando termina la apertura.
      ========================================= */
 
   const sobre = $("env");
@@ -367,7 +351,6 @@ function iniciarInvitacion() {
 
       invitacionAbierta = true;
 
-      // Se llama durante el clic para permitir el audio.
       reproducirMusica();
 
       sobre.disabled = true;
@@ -407,15 +390,6 @@ function iniciarInvitacion() {
   }
 
   /* =========================================
-     10. PANEL DE BROMAS
-
-     Si falta en el HTML, se crea aquí.
-     Si ya existe, se conserva.
-     ========================================= */
-
-  
-  
-  /* =========================================
      10. PANEL DE UBICACIÓN E ITINERARIO
      ========================================= */
 
@@ -453,7 +427,6 @@ function iniciarInvitacion() {
     );
   }
 
-
   /* =========================================
      11. ABRIR Y CERRAR PANELES
      ========================================= */
@@ -463,7 +436,6 @@ function iniciarInvitacion() {
       return;
     }
 
-    // Dentro del diálogo abierto para que sea pulsable.
     (panel || document.body).appendChild(botonMusica);
 
     botonMusica.hidden = !invitacionAbierta;
@@ -481,7 +453,6 @@ function iniciarInvitacion() {
 
     origenesPaneles.set(panel, boton);
 
-    // Evitar que una transformación afecte al botón fijo.
     panel.style.animation = "none";
     panel.style.transform = "none";
 
@@ -551,17 +522,8 @@ function iniciarInvitacion() {
     });
   }
 
-  
-/* =========================================
-   12. UBICACIÓN E ITINERARIO
-   VIDEO Y ENLACE A WAZE
-   ========================================= */
-
-
   /* =========================================
      12. UBICACIÓN E ITINERARIO
-     UBICACIÓN: VIDEO Y WAZE
-     ITINERARIO: CONSERVA SU BROMA
      ========================================= */
 
   document.querySelectorAll("[data-prank]").forEach((boton) => {
@@ -581,7 +543,7 @@ function iniciarInvitacion() {
         return;
       }
 
-      // DETENER Y REINICIAR EL VIDEO AL CAMBIAR DE OPCIÓN
+      // Reiniciar y ocultar el video al cambiar de opción.
       if (video) {
         video.pause();
         video.currentTime = 0;
@@ -596,14 +558,23 @@ function iniciarInvitacion() {
         nota.hidden = false;
       }
 
+      // Ocultar los datos de la caravana al cambiar de sección.
+      const infoCaravana = $("caravan-info");
+
+      if (infoCaravana) {
+        infoCaravana.hidden = true;
+      }
+
       // =====================================
       // UBICACIÓN: VIDEO Y BOTÓN DE WAZE
       // =====================================
+
       if (clave === "lugar") {
         $("prank-loading").hidden = true;
         $("prank-content").hidden = false;
 
         escribir("prank-title", "Nuestra ubicación");
+
         escribir(
           "prank-text",
           "Aquí nos espera el lugar para compartir nuestra Navidad."
@@ -625,38 +596,77 @@ function iniciarInvitacion() {
           waze.style.display = "block";
         }
 
-        // El video queda pausado hasta que la persona
-        // presione el botón de reproducción.
         return;
       }
 
       // =====================================
-      // ITINERARIO: CONSERVAR LA BROMA ORIGINAL
+      // ITINERARIO: PUNTO DE ENCUENTRO
       // =====================================
+
       if (clave === "itinerario") {
-        const broma = BROMAS.itinerario;
+        $("prank-loading").hidden = true;
+        $("prank-content").hidden = false;
 
-        $("prank-loading").hidden = false;
-        $("prank-content").hidden = true;
+        escribir("prank-title", "Punto de encuentro");
 
-        escribir("prank-title", broma.titulo);
-        escribir("prank-text", broma.texto);
+        escribir(
+          "prank-text",
+          "Nos reuniremos para iniciar juntos nuestra caravana navideña."
+        );
 
         if (imagen) {
-          imagen.hidden = false;
-          imagen.alt = broma.alt;
-
-          imagen.onerror = () => {
-            imagen.hidden = true;
-          };
-
-          imagen.src = broma.imagen;
+          imagen.hidden = true;
         }
 
-        esperaBroma = window.setTimeout(() => {
-          $("prank-loading").hidden = true;
-          $("prank-content").hidden = false;
-        }, reducido.matches ? 0 : 1100);
+        if (nota) {
+          nota.hidden = true;
+        }
+
+        // Crear la información de la caravana si todavía no existe.
+        let info = $("caravan-info");
+
+        if (!info) {
+          info = crearElemento("div", "caravan-info");
+          info.id = "caravan-info";
+          
+
+          const hora = crearElemento(
+            "p",
+            "caravan-time",
+            "2:30 p. m."
+          );
+
+          const detalle = crearElemento(
+            "p",
+            "caravan-description",
+            "Hora de reunión para iniciar nuestra caravana."
+          );
+          // Imagen del punto de reunión
+const imagenPunto = document.createElement("img");
+
+imagenPunto.src = "puntoencuentro.webp";
+imagenPunto.alt = "Lugar de reunión de la caravana navideña";
+imagenPunto.className = "caravan-location-image";
+imagenPunto.loading = "lazy";
+
+          const enlace = crearElemento(
+            "a",
+            "btn",
+            "Ver punto de encuentro en Google Maps ↗"
+          );
+
+          enlace.href =
+            "https://www.google.com/maps/place/14%C2%B057'55.7%22N+91%C2%B047'16.3%22W/@14.9654775,-91.7904365,17z/data=!3m1!4b1!4m4!3m3!8m2!3d14.9654775!4d-91.7878616?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D";
+
+          enlace.target = "_blank";
+          enlace.rel = "noopener noreferrer";
+
+          info.append(hora, detalle, imagenPunto, enlace);
+
+          $("prank-content").appendChild(info);
+        }
+
+        info.hidden = false;
 
         return;
       }
@@ -664,7 +674,6 @@ function iniciarInvitacion() {
       console.error("Opción desconocida:", clave);
     });
   });
-
 
   /* =========================================
      13. TARJETAS Y FORMULARIOS INDIVIDUALES
@@ -687,6 +696,7 @@ function iniciarInvitacion() {
       );
 
       // ===== FOTO DE REFERENCIA =====
+
       const arte = crearElemento("div", "christmas-art");
 
       const frase = crearElemento(
@@ -715,6 +725,7 @@ function iniciarInvitacion() {
       }
 
       // ===== INFORMACIÓN =====
+
       const contenido = crearElemento(
         "div",
         "christmas-content"
@@ -749,6 +760,7 @@ function iniciarInvitacion() {
       );
 
       // ===== CONFIRMAR ELECCIÓN =====
+
       const boton = crearElemento(
         "button",
         "btn christmas-confirm",
@@ -823,6 +835,7 @@ function iniciarInvitacion() {
         boton.setAttribute("aria-expanded", "false");
 
         // ===== MOSTRAR FORMULARIO =====
+
         boton.addEventListener("click", () => {
           formulario.hidden = false;
           boton.hidden = true;
@@ -831,6 +844,7 @@ function iniciarInvitacion() {
         });
 
         // ===== CANCELAR =====
+
         cancelar.addEventListener("click", () => {
           formulario.reset();
           campo.setCustomValidity("");
@@ -847,6 +861,7 @@ function iniciarInvitacion() {
         });
 
         // ===== WHATSAPP =====
+
         formulario.addEventListener("submit", (evento) => {
           evento.preventDefault();
 
@@ -885,7 +900,6 @@ function iniciarInvitacion() {
           );
 
           // La reserva sigue siendo manual.
-          // Después de confirmar, cambia reservada a true.
         });
       }
 
